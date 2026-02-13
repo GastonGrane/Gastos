@@ -1,0 +1,24 @@
+{
+  "name": "calendariofit",
+  "version": "1.0.0",
+  "description": "Aplicaci\u00f3n de escritorio para gestionar gastos personales",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": [
+    "electron",
+    "gastos",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-reloader": "^1.2.3"
+  },
+  "dependencies": {
+    "sql.js": "^1.10.3"
+  }
+}

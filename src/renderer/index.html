@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalendarioFIT - Control de Gastos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gastos</h1>
+      <p>Control de gastos personales</p>
+    </header>
+
+    <!-- Filtros y botón agregar -->
+    <div class="controls">
+      <div class="filters">
+        <label>
+          Mes:
+          <select id="mes-filtro">
+            <option value="0">Todo el año</option>
+            <option value="1">Enero</option>
+            <option value="2">Febrero</option>
+            <option value="3">Marzo</option>
+            <option value="4">Abril</option>
+            <option value="5">Mayo</option>
+            <option value="6">Junio</option>
+            <option value="7">Julio</option>
+            <option value="8">Agosto</option>
+            <option value="9">Septiembre</option>
+            <option value="10">Octubre</option>
+            <option value="11">Noviembre</option>
+            <option value="12">Diciembre</option>
+          </select>
+        </label>
+
+        <label>
+          Año:
+          <select id="anio-filtro">
+            <!-- Se llenará dinámicamente con JavaScript -->
+          </select>
+        </label>
+
+        <label>
+          Categoría:
+          <select id="categoria-filtro">
+            <option value="todas">Todas</option>
+            <option value="Alimentación">Alimentación</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Entretenimiento">Entretenimiento</option>
+            <option value="Salud">Salud</option>
+            <option value="Educación">Educación</option>
+            <option value="Servicios">Servicios</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </label>
+
+        <button id="btn-filtrar" class="btn-secondary">Filtrar</button>
+      </div>
+
+      <button id="btn-agregar" class="btn-primary">+ Agregar Gasto</button>
+    </div>
+
+    <!-- Total del mes -->
+    <div class="total-mes">
+      <h2>Total</h2>
+      <span id="total-mes">$0.00</span>
+    </div>
+
+    <!-- Listado de gastos -->
+    <div class="gastos-lista" id="gastos-lista">
+      <p class="mensaje-vacio">No hay gastos registrados para este período</p>
+    </div>
+
+    <!-- Modal para agregar gasto -->
+    <div id="modal-agregar" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Agregar Nuevo Gasto</h2>
+        
+        <form id="form-gasto">
+          <div class="form-group">
+            <label for="monto">Monto *</label>
+            <input type="number" id="monto" step="0.01" required placeholder="Ej: 150.50">
+          </div>
+
+          <div class="form-group">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria" required>
+              <option value="">Seleccione una categoría</option>
+              <option value="Alimentación">Alimentación</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Entretenimiento">Entretenimiento</option>
+              <option value="Salud">Salud</option>
+              <option value="Educación">Educación</option>
+              <option value="Servicios">Servicios</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha *</label>
+            <input type="date" id="fecha" required>
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion">Descripción (opcional)</label>
+            <textarea id="descripcion" rows="3" placeholder="Ej: Compra de supermercado"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Guardar Gasto</button>
+            <button type="button" id="btn-cancelar" class="btn-secondary">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
